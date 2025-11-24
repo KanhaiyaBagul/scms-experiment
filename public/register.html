@@ -1,65 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | SCMS</title>
   <link rel="stylesheet" href="styleslogin_register.css">
   <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+
+<body class="register-page">
   <div class="container">
-    <h2>Create an Account</h2>
-
-    <form id="registerForm" class="form">
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" 
-               placeholder="Enter username (3-30 characters)" 
-               required minlength="3" maxlength="30"
-               pattern="[a-zA-Z0-9_]+" 
-               title="Letters, numbers, and underscores only">
+    <!-- Brand Section (Left Side) -->
+    <div class="brand-section">
+      <div class="brand-logo">
+        <div class="brand-logo-icon">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="brand-logo-text">SCMS</div>
       </div>
+      <h1>Reporting Issues Made Easy</h1>
+      <p>Gain visibility and control from end to end.</p>
+    </div>
 
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email"
-               placeholder="Enter your email"
-               required>
-      </div>
+    <!-- Form Section (Right Side) -->
+    <div class="form-section">
+      <h2>Create Your Account</h2>
 
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" 
-               placeholder="Create password (min 6 characters)"
-               required minlength="6">
-      </div>
+      <form id="registerForm" class="form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required minlength="3"
+            maxlength="30" pattern="[a-zA-Z0-9_]+" title="Letters, numbers, and underscores only">
+        </div>
 
-      <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" 
-               placeholder="Re-enter your password" required>
-      </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
 
-      <button type="submit" id="registerBtn">Register</button>
-    </form>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="8"
+            maxlength="128" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+            title="Password must be at least 8 characters and contain uppercase, lowercase, and number">
+          <div class="password-strength">
+            <span class="password-strength-label">Password strength</span>
+            <span class="password-strength-value" id="strengthText">Strong</span>
+          </div>
+          <div class="password-strength-bar">
+            <div class="password-strength-fill strong" id="strengthBar"></div>
+          </div>
+        </div>
 
-    <div id="message" class="message"></div>
-    <p class="login-link">Already have an account? <a href="/index.html">Login here</a></p>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+        </div>
+
+        <button type="submit" id="registerBtn">Register</button>
+      </form>
+
+      <div id="message" class="message"></div>
+      <p class="login-link">Already have an account? <a href="/index.html">Log in</a></p>
+    </div>
   </div>
 
   <script>
-    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    // Password strength indicator
+    document.getElementById("password").addEventListener("input", function () {
+      const password = this.value;
+      const strengthText = document.getElementById("strengthText");
+      const strengthBar = document.getElementById("strengthBar");
+
+      let strength = 0;
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+      strengthBar.className = "password-strength-fill";
+      if (strength <= 2) {
+        strengthBar.classList.add("weak");
+        strengthText.textContent = "Weak";
+        strengthText.className = "password-strength-value weak";
+      } else if (strength <= 3) {
+        strengthBar.classList.add("medium");
+        strengthText.textContent = "Medium";
+        strengthText.className = "password-strength-value medium";
+      } else {
+        strengthBar.classList.add("strong");
+        strengthText.textContent = "Strong";
+        strengthText.className = "password-strength-value strong";
+      }
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       const registerBtn = document.getElementById("registerBtn");
       const messageEl = document.getElementById("message");
-      
+
       messageEl.textContent = "";
       messageEl.className = "message";
       registerBtn.disabled = true;
 
-      if (document.getElementById("password").value !== 
-          document.getElementById("confirmPassword").value) {
+      if (document.getElementById("password").value !==
+        document.getElementById("confirmPassword").value) {
         messageEl.textContent = "Passwords don't match!";
         messageEl.classList.add("error");
         registerBtn.disabled = false;
@@ -80,7 +128,7 @@
         });
 
         const result = await response.json();
-        
+
         if (response.ok) {
           messageEl.textContent = "Registration successful! Redirecting to login...";
           messageEl.classList.add("success");
@@ -99,10 +147,10 @@
       }
     });
 
-    document.getElementById("confirmPassword").addEventListener("input", function() {
+    document.getElementById("confirmPassword").addEventListener("input", function () {
       const password = document.getElementById("password").value;
       const confirmPassword = this.value;
-      
+
       if (password && confirmPassword && password !== confirmPassword) {
         this.setCustomValidity("Passwords don't match");
       } else {
@@ -113,4 +161,5 @@
     window.onload = () => document.getElementById("username").focus();
   </script>
 </body>
+
 </html>

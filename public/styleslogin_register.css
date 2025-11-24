@@ -1,157 +1,424 @@
 /*
-  New, more attractive and modern CSS for the login and register pages.
-  Author: Jules
+  SCMS Login & Register Page Styles
+  Updated to match reference design
 */
 
-:root {
-  --primary-color: #6a11cb;
-  --secondary-color: #2575fc;
-  --background-image: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  --card-bg-color: #ffffff;
-  --text-color: #333333;
-  --heading-color: #1f1f1f;
-  --accent-color: #ff5722;
-  --success-color: #4caf50;
-  --error-color: #f44336;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  --border-radius: 12px;
-}
-
-/* Global styles */
-body {
-  font-family: 'Roboto', sans-serif;
-  background-image: var(--background-image);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+* {
   margin: 0;
-  padding: 1rem;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Main container */
+:root {
+  /* Login Page Colors */
+  --login-bg: linear-gradient(135deg, #c3cfe2 0%, #c3cfe2 100%);
+  --login-card-bg: #f5f5f5;
+  --login-primary: #7c3aed;
+  --login-primary-hover: #6d28d9;
+
+  /* Register Page Colors */
+  --register-bg: #ffffff;
+  --register-primary: #0369a1;
+  --register-primary-hover: #075985;
+  --register-brand-bg: #f8f9fa;
+
+  /* Common Colors */
+  --text-dark: #1f2937;
+  --text-gray: #6b7280;
+  --text-light: #9ca3af;
+  --border-color: #e5e7eb;
+  --input-bg: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ==================== LOGIN PAGE STYLES ==================== */
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--login-bg);
+  padding: 20px;
+}
+
 .container {
-  background-color: var(--card-bg-color);
-  padding: 3rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
+  background-color: var(--login-card-bg);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
   width: 100%;
-  max-width: 450px;
-  animation: fadeIn 0.6s ease-in-out;
+  max-width: 400px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  color: var(--text-dark);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
   text-align: center;
 }
 
-/* Heading */
-h2 {
-  margin-bottom: 2rem;
-  color: var(--heading-color);
-  font-size: 2rem;
-  font-weight: 700;
+.container p {
+  color: var(--text-gray);
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
-/* Form group */
+.form {
+  width: 100%;
+}
+
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 20px;
   text-align: left;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-color);
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid #ddd;
+  padding: 12px 16px;
+  padding-left: 44px;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  font-size: 1rem;
-  background-color: #f9f9f9;
-  transition: all 0.3s ease;
+  font-size: 14px;
+  background-color: var(--input-bg);
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+  position: relative;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
   outline: none;
-  border-color: var(--primary-color);
-  background-color: #fff;
-  box-shadow: 0 0 10px rgba(106, 17, 203, 0.2);
+  border-color: var(--login-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-group input::placeholder {
+  color: var(--text-light);
+}
+
+/* Icon styling for inputs */
+.form-group {
+  position: relative;
+}
+
+.form-group input[type="text"]::before,
+.form-group input[type="password"]::before,
+.form-group input[type="email"]::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Remember me and forgot password */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.form-options label {
+  display: flex;
+  align-items: center;
+  color: var(--text-gray);
+  cursor: pointer;
+}
+
+.form-options input[type="checkbox"] {
+  margin-right: 8px;
+  width: auto;
+  cursor: pointer;
+}
+
+.form-options a {
+  color: var(--login-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-options a:hover {
+  text-decoration: underline;
 }
 
 /* Submit button */
-button {
+button[type="submit"] {
   width: 100%;
-  padding: 0.75rem;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: #ffffff;
+  padding: 14px;
+  background-color: var(--login-primary);
+  color: white;
   border: none;
   border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 1rem;
+  transition: all 0.2s ease;
+  margin-top: 8px;
 }
 
-button:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+button[type="submit"]:hover {
+  background-color: var(--login-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
-/* Success/Error messages */
-.message {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
+button[type="submit"]:active {
+  transform: translateY(0);
 }
 
-.message.success {
-  background-color: #e8f5e9;
-  color: var(--success-color);
-  border-color: var(--success-color);
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.message.error {
-  background-color: #ffebee;
-  color: var(--error-color);
-  border-color: var(--error-color);
-}
-
-/* Links below form */
+/* Register/Login link */
 .register-link,
 .login-link {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-  color: var(--text-color);
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-gray);
 }
 
 .register-link a,
 .login-link a {
-  color: var(--primary-color);
+  color: var(--login-primary);
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.3s ease;
 }
 
 .register-link a:hover,
 .login-link a:hover {
-  color: var(--accent-color);
   text-decoration: underline;
 }
 
-/* Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
+/* Message styles */
+.message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.message.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.message.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* ==================== REGISTER PAGE STYLES ==================== */
+body.register-page {
+  background: var(--register-bg);
+  padding: 0;
+}
+
+body.register-page .container {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  padding: 60px;
+  background-color: white;
+  box-shadow: none;
+}
+
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 40px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.brand-logo-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--register-primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.brand-logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.brand-section h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.brand-section p {
+  font-size: 16px;
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-section h2 {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+/* Password strength indicator */
+.password-strength {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.password-strength-label {
+  color: var(--text-gray);
+}
+
+.password-strength-value {
+  font-weight: 600;
+}
+
+.password-strength-value.weak {
+  color: #dc2626;
+}
+
+.password-strength-value.medium {
+  color: #f59e0b;
+}
+
+.password-strength-value.strong {
+  color: #10b981;
+}
+
+.password-strength-bar {
+  width: 100%;
+  height: 4px;
+  background-color: #e5e7eb;
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.password-strength-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #10b981;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.password-strength-fill.weak {
+  width: 33%;
+  background-color: #dc2626;
+}
+
+.password-strength-fill.medium {
+  width: 66%;
+  background-color: #f59e0b;
+}
+
+.password-strength-fill.strong {
+  width: 100%;
+  background-color: #10b981;
+}
+
+/* Register button specific */
+body.register-page button[type="submit"] {
+  background-color: var(--register-primary);
+  margin-top: 24px;
+}
+
+body.register-page button[type="submit"]:hover {
+  background-color: var(--register-primary-hover);
+  box-shadow: 0 4px 12px rgba(3, 105, 161, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  body.register-page .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 24px;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+
+  .brand-section {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .brand-logo {
+    justify-content: center;
+  }
+
+  .brand-section h1 {
+    font-size: 28px;
+  }
+
+  .form-section h2 {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 32px 24px;
+  }
+
+  h2 {
+    font-size: 24px;
   }
 }

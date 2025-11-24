@@ -1,520 +1,494 @@
 /*
-  New, more attractive and modern CSS for the application.
-  Author: Jules
+  SCMS Dashboard Styles
+  Updated to match reference design
 */
 
-:root {
-  --primary-color: #4361ee;
-  --secondary-color: #3a0ca3;
-  --accent-color: #f72585;
-  --background-color: #f5f7ff;
-  --card-bg-color: #ffffff;
-  --text-color: #1F2937; /* Gray 800 */
-  --heading-color: #111827; /* Gray 900 */
-  --success-color: #4ade80; /* Green 400 */
-  --error-color: #f87171; /* Red 400 */
-  --warning-color: #f59e0b; /* Amber 500 */
-  --border-color: #e5e7eb; /* Gray 200 */
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --border-radius: 8px;
-}
-
-/* Reset and base styles */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Dashboard Colors */
+  --primary-blue: #0ea5e9;
+  --primary-blue-hover: #0284c7;
+  --bg-gray: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-dark: #1f2937;
+  --text-gray: #6b7280;
+  --text-light: #9ca3af;
+  --border-color: #e5e7eb;
+
+  /* Priority Colors */
+  --high-priority: #dc2626;
+  --high-priority-bg: #fee2e2;
+  --medium-priority: #f59e0b;
+  --medium-priority-bg: #fef3c7;
+  --low-priority: #10b981;
+  --low-priority-bg: #d1fae5;
+
+  /* Status Colors */
+  --status-open: #3b82f6;
+  --status-open-bg: #dbeafe;
+  --status-progress: #8b5cf6;
+  --status-progress-bg: #ede9fe;
+  --status-closed: #6b7280;
+  --status-closed-bg: #f3f4f6;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 body {
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
   line-height: 1.6;
-  padding: 2rem;
+  min-height: 100vh;
 }
 
-/* Header */
+/* ==================== HEADER / NAVBAR ==================== */
 header {
-  text-align: center;
-  margin-bottom: 2rem;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0;
+  margin-bottom: 0;
 }
 
-header h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--heading-color);
-  letter-spacing: 1px;
-}
-
-/* Main container */
-.container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
-}
-
-/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: var(--primary-color);
-  color: #ffffff;
-  box-shadow: var(--shadow);
-  border-radius: var(--border-radius);
-  margin-bottom: 2rem;
-}
-
-.navbar-left .logo {
-  font-size: 2rem;
+  font-size: 32px;
   font-weight: 700;
-  color: #ffffff;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  color: var(--text-dark);
+  margin-bottom: 32px;
 }
 
-.navbar-right button {
-  background-color: #ffffff;
-  color: var(--primary-color);
-  border: none;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: all 0.3s ease;
+.stat-card p {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
 }
 
-.navbar-right button:hover {
-  background-color: var(--accent-color);
-  color: #ffffff;
-  transform: translateY(-2px);
+.stat-card i {
+  display: none;
+  /* Hide icons to match reference */
 }
 
-/* Form styles */
+/* Stat card colors */
+.stat-card:nth-child(1) h3 {
+  color: var(--text-gray);
+}
+
+.stat-card:nth-child(2) h3 {
+  color: var(--high-priority);
+}
+
+.stat-card:nth-child(2) p {
+  color: var(--high-priority);
+}
+
+.stat-card:nth-child(3) h3 {
+  color: var(--medium-priority);
+}
+
+.stat-card:nth-child(3) p {
+  color: var(--medium-priority);
+}
+
+.stat-card:nth-child(4) h3 {
+  color: var(--low-priority);
+}
+
+.stat-card:nth-child(4) p {
+  color: var(--low-priority);
+}
+
+/* ==================== CONTAINER LAYOUT ==================== */
+.container {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ==================== FORM SECTION ==================== */
 form {
-  flex: 1;
-  min-width: 300px;
-  background-color: var(--card-bg-color);
-  padding: 2rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-}
-
-form:hover {
-  transform: translateY(-5px);
+  background-color: var(--card-bg);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 form h2 {
-  color: var(--heading-color);
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
+  font-size: 20px;
   font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 20px;
 }
 
 form label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.input-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.input-group i {
+  display: none;
+  /* Hide icons to match reference */
 }
 
 form input,
 form textarea,
 form select {
   width: 100%;
-  padding: 0.75rem;
+  padding: 10px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-  transition: all 0.3s ease;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-dark);
+  background-color: var(--card-bg);
+  transition: all 0.2s ease;
 }
 
 form input:focus,
 form textarea:focus,
 form select:focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
-.input-group {
-  position: relative;
-  margin-bottom: 1rem;
+form input::placeholder,
+form textarea::placeholder {
+  color: var(--text-light);
 }
 
-.input-group i {
-  position: absolute;
-  left: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--border-color);
-  transition: all 0.3s ease;
-}
+form textarea {}
 
-.input-group input,
-.input-group textarea,
-.input-group select {
-  padding-left: 3rem;
-  margin-bottom: 0;
-}
-
-.input-group input:focus ~ i,
-.input-group textarea:focus ~ i,
-.input-group select:focus ~ i {
-  color: var(--primary-color);
-}
-
-
-form textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-form button {
-  width: 100%;
-  background-color: var(--primary-color);
-  color: #ffffff;
-  border: none;
-  font-weight: 700;
-  border-radius: 8px;
-  padding: 0.75rem;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-form button:hover {
-  background-color: var(--secondary-color);
-  transform: translateY(-2px);
-}
-
-/* Complaint list section */
+/* ==================== COMPLAINT LIST SECTION ==================== */
 #complaint-list-section {
-  flex: 2;
-  min-width: 320px;
-  background-color: var(--card-bg-color);
-  padding: 2rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
+  background-color: var(--card-bg);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 #complaint-list-section h2 {
-  margin-bottom: 1.5rem;
-  color: var(--heading-color);
-  text-align: center;
-  font-size: 1.75rem;
+  font-size: 20px;
   font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 20px;
 }
 
-/* Individual complaint card (no longer used, but kept for reference) */
-.complaint-card {
-  background-color: var(--card-bg-color);
-  border-left: 5px solid var(--secondary-color);
-  border-radius: var(--border-radius);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-}
-
-.complaint-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.complaint-card h3 {
-  color: var(--primary-color);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
-.complaint-card p {
-  color: var(--text-color);
-  margin: 0.5rem 0;
-  white-space: pre-wrap;
-}
-
-.complaint-card .meta {
-  font-size: 0.9rem;
-  color: var(--text-color);
-  opacity: 0.7;
-  margin-bottom: 1rem;
-}
-
-.complaint-card .buttons {
-  margin-top: 1rem;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.complaint-card button {
-  background-color: transparent;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 600;
-}
-
-.complaint-card button:hover {
-  background-color: var(--primary-color);
-  color: #ffffff;
-}
-
-.complaint-card .delete-btn {
-  border-color: var(--error-color);
-  color: var(--error-color);
-}
-
-.complaint-card .delete-btn:hover {
-  background-color: var(--error-color);
-  color: #ffffff;
-}
-
-/* Complaint Table Styles */
+/* ==================== TABLE STYLES ==================== */
 .complaint-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.5rem;
-  box-shadow: var(--shadow);
-  border-radius: var(--border-radius);
-  overflow: hidden;
+  font-size: 14px;
 }
 
 .complaint-table thead {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .complaint-table th {
-  padding: 1rem;
+  padding: 12px 16px;
   text-align: left;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 12px;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .complaint-table tbody tr {
   border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease;
 }
 
-.complaint-table tbody tr:last-of-type {
+.complaint-table tbody tr:last-child {
   border-bottom: none;
 }
 
 .complaint-table tbody tr:hover {
-  background-color: #E0E7FF; /* Lighter shade of primary color */
+  background-color: var(--bg-gray);
 }
 
 .complaint-table td {
-  padding: 1rem;
+  padding: 16px;
+  color: var(--text-dark);
   vertical-align: middle;
-  color: var(--text-color);
 }
 
-.complaint-table td.actions {
+.complaint-table td:first-child {
+  font-weight: 500;
+}
+
+/* Priority and Status Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.badge-high {
+  background-color: var(--high-priority-bg);
+  color: var(--high-priority);
+}
+
+.badge-medium {
+  background-color: var(--medium-priority-bg);
+  color: var(--medium-priority);
+}
+
+.badge-low {
+  background-color: var(--low-priority-bg);
+  color: var(--low-priority);
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-open {
+  background-color: var(--status-open-bg);
+  color: var(--status-open);
+}
+
+.status-progress {
+  background-color: var(--status-progress-bg);
+  color: var(--status-progress);
+}
+
+.status-closed {
+  background-color: var(--status-closed-bg);
+  color: var(--status-closed);
+}
+
+/* Action buttons in table */
+.complaint-table .actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   align-items: center;
 }
 
 .complaint-table .actions button {
+  padding: 6px 12px;
   background-color: transparent;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  color: var(--primary-blue);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .complaint-table .actions button:hover {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--bg-gray);
+  border-color: var(--primary-blue);
 }
 
-.complaint-table .delete-btn {
-  border-color: var(--error-color);
-  color: var(--error-color);
+.complaint-table .actions button.delete-btn {
+  color: var(--high-priority);
+  border-color: var(--border-color);
 }
 
-.complaint-table .delete-btn:hover {
-  background-color: var(--error-color);
-  color: #ffffff;
+.complaint-table .actions button.delete-btn:hover {
+  background-color: var(--high-priority-bg);
+  border-color: var(--high-priority);
 }
 
-/* Status Badge Styles */
-.badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: #ffffff;
-  text-transform: uppercase;
+.complaint-table .actions button i {
+  font-size: 12px;
 }
 
-.badge-high {
-  background-color: var(--error-color);
+/* View link */
+.view-link {
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.badge-medium {
-  background-color: var(--warning-color);
+.view-link:hover {
+  color: var(--primary-blue-hover);
+  text-decoration: underline;
 }
 
-.badge-low {
-  background-color: var(--success-color);
-}
-
-/* Dashboard Stats */
-.dashboard-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-}
-
-.stat-card {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    background-color: var(--card-bg-color);
-    padding: 1.5rem;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
-}
-
-.stat-card i {
-    font-size: 2.5rem;
-    color: var(--primary-color);
-}
-
-.stat-card h3 {
-    font-size: 1rem;
-    color: #6c757d; /* A muted text color */
-    margin-bottom: 0.25rem;
-    font-weight: 600;
-}
-
-.stat-card p {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--heading-color);
-}
-
-.stat-card i.high-priority {
-    color: var(--error-color);
-}
-.stat-card i.medium-priority {
-    color: var(--warning-color);
-}
-.stat-card i.low-priority {
-    color: var(--success-color);
-}
-
-
-/* Confirmation Modal */
+/* ==================== MODALS ==================== */
 .modal {
-    display: none; /* Hidden by default */
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0,0,0,0.5);
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
 }
 
 .modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 2rem;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 500px;
-    border-radius: var(--border-radius);
-    text-align: center;
-    position: relative;
-    animation: fadeIn 0.3s;
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 32px;
+  border: none;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  position: relative;
+  animation: modalFadeIn 0.3s ease;
 }
 
-@keyframes fadeIn {
-    from {opacity: 0; transform: scale(0.9);}
-    to {opacity: 1; transform: scale(1);}
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .close-button {
-    color: #aaa;
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    font-size: 2rem;
-    font-weight: bold;
+  color: var(--text-gray);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 28px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.close-button:hover,
-.close-button:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+.close-button:hover {
+  color: var(--text-dark);
+}
+
+.modal-content h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.modal-content p {
+  color: var(--text-gray);
+  margin-bottom: 24px;
 }
 
 .modal-actions {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 .modal-actions button {
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 14px;
 }
 
 .btn-danger {
-    background-color: var(--error-color);
-    color: white;
+  background-color: var(--high-priority);
+  color: white;
 }
 
 .btn-danger:hover {
-    opacity: 0.9;
+  background-color: #b91c1c;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
 .btn-secondary {
-    background-color: #6c757d;
-    color: white;
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-    opacity: 0.9;
+  background-color: #e5e7eb;
 }
 
-/* Responsive design */
-@media (max-width: 900px) {
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1024px) {
   .container {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
-  #complaint-list-section,
-  form {
-    width: 100%;
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .complaint-table {
+    font-size: 13px;
+  }
+
+  .complaint-table th,
+  .complaint-table td {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  main>h1 {
+    font-size: 24px;
+  }
+
+  .stat-card p {
+    font-size: 28px;
+  }
+
+  form,
+  #complaint-list-section {
+    padding: 16px;
   }
 }

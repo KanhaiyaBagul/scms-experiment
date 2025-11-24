@@ -64,10 +64,6 @@ document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
     document.getElementById("username").focus();
   }
 });
-
-
-// -------------------------
-// COMPLAINT SUBMISSION HANDLER
 // -------------------------
 document.getElementById("complaint-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -101,7 +97,7 @@ document.getElementById("complaint-form")?.addEventListener("submit", async (e) 
       document.getElementById("complaintId").value = "";
       loadComplaints();
     } else {
-       alert(result.error || result.msg || "Failed to submit complaint.");
+      alert(result.error || result.msg || "Failed to submit complaint.");
     }
   } catch (err) {
     console.error("Error submitting complaint:", err);
@@ -136,10 +132,10 @@ async function loadComplaints() {
     });
 
     if (res.status === 401) {
-       sessionStorage.removeItem('token');
-       document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
-       window.location.href = '/index.html';
-       return;
+      sessionStorage.removeItem('token');
+      document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict';
+      window.location.href = '/index.html';
+      return;
     }
 
     const complaints = await res.json();
@@ -150,16 +146,44 @@ async function loadComplaints() {
 
     complaints.forEach((c) => {
       const row = document.createElement("tr");
-      row.innerHTML = `
-        <td>${c.title}</td>
-        <td>${c.description}</td>
-        <td>${c.department}</td>
-        <td><span class="badge badge-${c.priority.toLowerCase()}">${c.priority}</span></td>
-        <td class="actions">
-          <button onclick="editComplaint('${c._id}')"><i class="fas fa-pencil-alt"></i> Edit</button>
-          <button class="delete-btn" onclick="deleteComplaint('${c._id}')"><i class="fas fa-trash-alt"></i> Delete</button>
-        </td>
-      `;
+
+      // Create cells safely using textContent to prevent XSS
+      const titleCell = document.createElement("td");
+      titleCell.textContent = c.title;
+
+      const descCell = document.createElement("td");
+      descCell.textContent = c.description;
+
+      const deptCell = document.createElement("td");
+      deptCell.textContent = c.department;
+
+      const priorityCell = document.createElement("td");
+      const priorityBadge = document.createElement("span");
+      priorityBadge.className = `badge badge-${c.priority.toLowerCase()}`;
+      priorityBadge.textContent = c.priority;
+      priorityCell.appendChild(priorityBadge);
+
+      const actionsCell = document.createElement("td");
+      actionsCell.className = "actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i> Edit';
+      editBtn.onclick = () => editComplaint(c._id);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete-btn";
+      deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Delete';
+      deleteBtn.onclick = () => deleteComplaint(c._id);
+
+      actionsCell.appendChild(editBtn);
+      actionsCell.appendChild(deleteBtn);
+
+      row.appendChild(titleCell);
+      row.appendChild(descCell);
+      row.appendChild(deptCell);
+      row.appendChild(priorityCell);
+      row.appendChild(actionsCell);
+
       listContainer.appendChild(row);
     });
   } catch (err) {
@@ -278,28 +302,28 @@ async function deleteComplaint(id) {
 }
 
 async function loadDashboardStats() {
-    const token = sessionStorage.getItem('token');
-    if (!token) return;
+  const token = sessionStorage.getItem('token');
+  if (!token) return;
 
-    try {
-        const res = await fetch("/complaints", {
-            headers: { "Authorization": `Bearer ${token}` }
-        });
-        const complaints = await res.json();
+  try {
+    const res = await fetch("/complaints", {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    const complaints = await res.json();
 
-        const totalComplaints = complaints.length;
-        const highPriorityComplaints = complaints.filter(c => c.priority === 'High').length;
-        const mediumPriorityComplaints = complaints.filter(c => c.priority === 'Medium').length;
-        const lowPriorityComplaints = complaints.filter(c => c.priority === 'Low').length;
+    const totalComplaints = complaints.length;
+    const highPriorityComplaints = complaints.filter(c => c.priority === 'High').length;
+    const mediumPriorityComplaints = complaints.filter(c => c.priority === 'Medium').length;
+    const lowPriorityComplaints = complaints.filter(c => c.priority === 'Low').length;
 
-        document.getElementById('total-complaints').textContent = totalComplaints;
-        document.getElementById('high-priority-complaints').textContent = highPriorityComplaints;
-        document.getElementById('medium-priority-complaints').textContent = mediumPriorityComplaints;
-        document.getElementById('low-priority-complaints').textContent = lowPriorityComplaints;
+    document.getElementById('total-complaints').textContent = totalComplaints;
+    document.getElementById('high-priority-complaints').textContent = highPriorityComplaints;
+    document.getElementById('medium-priority-complaints').textContent = mediumPriorityComplaints;
+    document.getElementById('low-priority-complaints').textContent = lowPriorityComplaints;
 
-    } catch (err) {
-        console.error("Failed to load dashboard stats:", err);
-    }
+  } catch (err) {
+    console.error("Failed to load dashboard stats:", err);
+  }
 }
 
 window.addEventListener("DOMContentLoaded", () => {

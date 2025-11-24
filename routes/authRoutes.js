@@ -11,9 +11,20 @@ const SALT_ROUNDS = 12;
 // Registration Route
 router.post("/register",
   [
-    check("username").isLength({ min: 3 }).trim(),
-    check("email").isEmail().normalizeEmail(),
-    check("password").isLength({ min: 6 })
+    check("username")
+      .isLength({ min: 3, max: 30 })
+      .trim()
+      .matches(/^[a-zA-Z0-9_]+$/)
+      .withMessage("Username must be 3-30 characters and contain only letters, numbers, and underscores"),
+    check("email")
+      .isEmail()
+      .normalizeEmail()
+      .withMessage("Please provide a valid email address"),
+    check("password")
+      .isLength({ min: 8, max: 128 })
+      .withMessage("Password must be at least 8 characters long")
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
+      .withMessage("Password must contain at least one uppercase letter, one lowercase letter, and one number")
   ],
   async (req, res) => {
     const errors = validationResult(req);
