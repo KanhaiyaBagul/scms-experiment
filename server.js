@@ -85,15 +85,15 @@ app.use((err, req, res, next) => {
 // Start Server
 const start = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      tls: true
-    });
-    console.log("✅ MongoDB connected successfully.");
+    // await mongoose.connect(process.env.MONGODB_URI, {
+    //   useNewUrlParser: true,
+    //   useUnifiedTopology: true,
+    //   tls: true
+    // });
+    // console.log("✅ MongoDB connected successfully.");
     app.listen(PORT, () => console.log(`🚀 Server running at http://localhost:${PORT}`));
   } catch (error) {
-    console.error("❌ MongoDB connection error:", error);
+    console.error("❌ Server startup error:", error);
     process.exit(1);
   }
 };
