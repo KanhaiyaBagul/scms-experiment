@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const User = require('../../models/User');
 const adminAuth = require('../../middleware/adminAuth');
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 
 // Protect all routes in this file with the adminAuth middleware
 router.use(adminAuth);
